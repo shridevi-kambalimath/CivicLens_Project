@@ -1,4 +1,4 @@
-import os
+﻿import os
 import re
 import uuid
 from pathlib import Path
@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from PIL import Image, UnidentifiedImageError
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).with_name(".env"), override=True)
 
 app = FastAPI(title="CivicLens API")
 app.add_middleware(
@@ -36,11 +36,24 @@ class AssignmentUpdate(BaseModel):
     department: str
 
 def get_db_connection():
+    # On Windows, MySQL Connector can interpret `.` as a request to use the
+    # default named pipe. Use TCP for local connections instead.
+    db_host = os.getenv("DB_HOST", "127.0.0.1").strip()
+    if db_host in {".", "localhost"}:
+        db_host = "127.0.0.1"
+    db_user = os.getenv("DB_USER", "").strip()
+    db_name = os.getenv("DB_NAME", "").strip()
+    db_password = os.getenv("DB_PASSWORD")
+    if not db_user or not db_name or db_password is None:
+        raise RuntimeError(
+            "Database credentials are not configured. Copy backend/.env.example "
+            "to backend/.env and set DB_USER, DB_PASSWORD, and DB_NAME."
+        )
     return mysql.connector.connect(
-        host=os.getenv("DB_HOST"),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME"),
+        host=db_host,
+        user=db_user,
+        password=db_password,
+        database=db_name,
     )
 
 def classify_complaint(description: str, selected_category: str) -> str:

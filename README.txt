@@ -1,11 +1,13 @@
-CIVICLENS — Civic Issue Intelligence Platform
+﻿CIVICLENS â€” Civic Issue Intelligence Platform
 ==============================================
 
 This package contains the rebuilt React frontend and the existing FastAPI + MySQL backend.
 
 FEATURES
 - Separate Citizen and Municipal Authority workspaces at the first screen.
-- Citizen issue submission with category, description, address, optional photo and optional GPS coordinates.
+- Citizen issue submission with category, description, address, optional photo upload with an instant preview, and optional GPS coordinates captured using the browser location permission.
+- Municipal complaint details show the submitted photo and provide a direct map link when GPS coordinates are available.
+- The login email field uses the clear prompt â€œEnter your emailâ€.
 - Unique tracking code and complaint status lookup.
 - Municipal complaint table, search, status filters, department assignment and status updates.
 - Existing backend keyword-based category prediction and priority scoring.
@@ -24,7 +26,7 @@ REQUIREMENTS
 - Node.js 18+ recommended
 - MySQL with the existing civiclens_db database and complaints table
 
-SETUP — BACKEND
+SETUP â€” BACKEND
 1. Open a terminal in the backend folder.
 2. Create/activate a virtual environment.
 3. Install dependencies:
@@ -35,7 +37,7 @@ SETUP — BACKEND
      uvicorn main:app --reload
 7. API documentation: http://127.0.0.1:8000/docs
 
-SETUP — FRONTEND
+SETUP â€” FRONTEND
 1. Open a second terminal in CivicLens/frontend.
 2. Install packages:
      npm install
@@ -49,7 +51,7 @@ Create frontend/.env with:
 
 DEMO WALKTHROUGH
 1. Select Citizen, enter any demo email and non-empty password.
-2. Submit a civic report with a clear description and area. Allow location permission if you want it plotted on the map. A photo is optional.
+2. Submit a civic report with a clear description and area. Allow location permission if you want it plotted on the map. A photo is optional; selected photos are previewed before submission. GPS capture is optional; use the location button and allow browser permission to save coordinates.
 3. Copy the tracking code displayed after submission and test it in Track complaint.
 4. Sign out and select Municipal authority.
 5. Open Complaint management, select a report, assign a department and update its status.
